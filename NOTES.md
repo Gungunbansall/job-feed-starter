@@ -6,4 +6,5 @@
 - **Added:** `search(jobs, city, role_contains, fresher_only=True)` in `feed.py` (case-insensitive, newest first) and `app.py` serving `GET /jobs?city=Pune&q=analyst` as JSON.
 - **Threw away:** Flask/FastAPI. I used Python's built-in `http.server` so there is nothing to install. I also dropped keying duplicates on URL (tracking params differ), because company+title+city is enough.
 - **Kept as-is:** "Navi Mumbai" -> Mumbai (existing alias). Data oddities like "Senior Software Engineer" marked "Fresher" are left alone; I filter on the experience field only.
-- **Limits:** not deployed yet. `q` matches the job title only, not the company. There are no new tests for `search()`, only a manual check with curl (Pune + analyst -> 1 result, 164 fresher posts in total).
+- **Live:** https://job-feed-starter-sulu.onrender.com/jobs?city=Pune&q=analyst (Render free plan: the first request after it has been idle can take ~50s).
+- **Limits:** `q` matches the job title only, not the company. There are no new tests for `search()`, only a manual check with curl (Pune + analyst -> 1 result, 164 fresher posts in total).
